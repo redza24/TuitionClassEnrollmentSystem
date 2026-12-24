@@ -1,0 +1,5 @@
+C001|Mathematics|Form 4|Mr. Azman|Sat 09:00-11:00|120.0|25|3
+C002|Additional Mathematics|Form 5|Ms. Wong|Sat 11:30-13:30|150.0|20|3
+C003|Physics|Form 5|Dr. Rajesh|Sun 09:00-11:00|140.0|20|3
+C004|Chemistry|Form 4|Pn. Salmah|Sun 11:30-13:30|140.0|20|3
+C005|English|Form 4|Mr. Haris|Wed 17:00-19:00|100.0|30|3

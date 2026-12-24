@@ -1,0 +1,15 @@
+S001|C001|Active
+S002|C001|Active
+S003|C001|Active
+S004|C002|Active
+S005|C002|Active
+S006|C002|Active
+S007|C003|Active
+S008|C003|Active
+S009|C003|Active
+S010|C004|Active
+S011|C004|Active
+S012|C004|Active
+S013|C005|Active
+S014|C005|Active
+S015|C005|Active
