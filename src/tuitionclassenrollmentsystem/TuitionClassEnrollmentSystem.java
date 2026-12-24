@@ -8,26 +8,15 @@ import model.TuitionClass;
 import report.EnrollmentReport;
 import search.ClassSearch;
 import search.StudentSearch;
+import storage.FileManage;
 
 public class TuitionClassEnrollmentSystem {
-
-    private static void clearScreen() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-        for (int i = 0; i < 35; i++) {
-            System.out.println();
-        }
-    }
-
-    private static void pause(Scanner input) {
-        System.out.print("\nPress Enter to continue...");
-        input.nextLine();
-    }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         TuitionCentre centre = new TuitionCentre("UMPSA Tuition Centre", "Pekan, Pahang", 50);
         Staff staff = new Staff("admin", "1234", "ST01", "Coordinator");
+        FileManage fileManage = new FileManage();
 
         boolean loggedIn = false;
         while (!loggedIn) {
@@ -40,6 +29,7 @@ public class TuitionClassEnrollmentSystem {
 
             if (staff.login(user, pass)) {
                 loggedIn = true;
+                fileManage.loadAll(centre);
                 System.out.println("Login successful! Welcome, " + staff.getUsername() + ".");
                 pause(input);
             } else {
@@ -87,6 +77,7 @@ public class TuitionClassEnrollmentSystem {
                     System.out.print("Address: ");
                     String address = input.nextLine();
                     if (centre.registerStudent(new Student(id, name, age, phone, address))) {
+                        fileManage.saveAll(centre);
                         System.out.println("Student registered!");
                     }
                     pause(input);
@@ -111,6 +102,7 @@ public class TuitionClassEnrollmentSystem {
                     System.out.print("Max Capacity: ");
                     int cap = Integer.parseInt(input.nextLine());
                     if (centre.createClass(new TuitionClass(cid, subject, level, tutor, schedule, fee, cap))) {
+                        fileManage.saveAll(centre);
                         System.out.println("Class created!");
                     }
                     pause(input);
@@ -125,6 +117,7 @@ public class TuitionClassEnrollmentSystem {
                     System.out.print("Class ID: ");
                     String cid = input.nextLine();
                     if (centre.enrollStudent(sid, cid)) {
+                        fileManage.saveAll(centre);
                         System.out.println("Enrollment confirmed!");
                     }
                     pause(input);
@@ -145,6 +138,7 @@ public class TuitionClassEnrollmentSystem {
                     System.out.print("New Address: ");
                     String address = input.nextLine();
                     if (centre.updateStudent(sid, name, age, phone, address)) {
+                        fileManage.saveAll(centre);
                         System.out.println("Student updated!");
                     }
                     pause(input);
@@ -161,6 +155,7 @@ public class TuitionClassEnrollmentSystem {
                     System.out.print("Confirm cancellation (y/n)? ");
                     String confirm = input.nextLine();
                     if (confirm.equalsIgnoreCase("y") && centre.cancelEnrollment(sid, cid)) {
+                        fileManage.saveAll(centre);
                         System.out.println("Enrollment cancelled!");
                     }
                     pause(input);
@@ -193,6 +188,7 @@ public class TuitionClassEnrollmentSystem {
                 case 0:
                     // Exit system
                     clearScreen();
+                    fileManage.saveAll(centre);
                     System.out.println("Exiting system. Bye!");
                     break;
                 default:
@@ -204,4 +200,18 @@ public class TuitionClassEnrollmentSystem {
 
         input.close();
     }
+
+    private static void clearScreen() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+        for (int i = 0; i < 35; i++) {
+            System.out.println();
+        }
+    }
+
+    private static void pause(Scanner input) {
+        System.out.print("\nPress Enter to continue...");
+        input.nextLine();
+    }
+
 }
