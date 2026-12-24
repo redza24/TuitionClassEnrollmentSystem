@@ -1,6 +1,7 @@
 package model;
 
 public class TuitionClass {
+
     private String classID;
     private String subject;
     private String level;
@@ -9,10 +10,10 @@ public class TuitionClass {
     private double fee;
     private int maxCapacity;
     private int enrolledCount;
-    
+
     public TuitionClass(String classID, String subject, String level, String tutorName,
-                        String schedule, double fee, int maxCapacity) {
-        this.classID = classID;
+            String schedule, double fee, int maxCapacity) {
+        this.classID = classID.trim().toUpperCase();
         this.subject = subject;
         this.level = level;
         this.tutorName = tutorName;
@@ -21,7 +22,7 @@ public class TuitionClass {
         this.maxCapacity = maxCapacity;
         this.enrolledCount = 0;
     }
-    
+
     public boolean hasAvailableSeat() {
         return enrolledCount < maxCapacity;
     }
@@ -41,7 +42,7 @@ public class TuitionClass {
         }
         return false;
     }
-    
+
     public String getClassID() {
         return classID;
     }

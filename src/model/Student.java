@@ -1,6 +1,7 @@
 package model;
 
 public class Student {
+
     private String studentID;
     private String studentName;
     private int age;
@@ -8,13 +9,13 @@ public class Student {
     private String address;
 
     public Student(String studentID, String studentName, int age, String phoneNo, String address) {
-        this.studentID = studentID;
+        this.studentID = studentID.trim().toUpperCase();
         this.studentName = studentName;
         this.age = age;
         this.phoneNo = phoneNo;
         this.address = address;
     }
-    
+
     public String getStudentID() {
         return studentID;
     }
