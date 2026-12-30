@@ -26,6 +26,7 @@ public class LoginFrame extends javax.swing.JFrame {
      */
     public LoginFrame() {
         initComponents();
+        setTitle("UMPSA Tuition Centre - Staff Login");
         setLocationRelativeTo(null);
     }
 
@@ -144,7 +145,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void passFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passFieldActionPerformed
-        // TODO add your handling code here:
+        loginBtn.doClick();
     }//GEN-LAST:event_passFieldActionPerformed
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
@@ -158,7 +159,11 @@ public class LoginFrame extends javax.swing.JFrame {
 
         if (staff != null && staff.login(user, pass)) {
             if (fileManage != null && centre != null) {
-                fileManage.loadAll(centre);
+                if (!fileManage.loadAll(centre)) {
+                    JOptionPane.showMessageDialog(this, fileManage.getLastError(),
+                            "Cannot load data", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
             }
             new MainFrame(centre, fileManage).setVisible(true);
             dispose();
@@ -168,7 +173,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_loginBtnActionPerformed
 
     private void userFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userFieldActionPerformed
-        // TODO add your handling code here:
+        passField.requestFocusInWindow();
     }//GEN-LAST:event_userFieldActionPerformed
 
     /**

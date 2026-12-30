@@ -13,7 +13,7 @@ public class TuitionClass {
 
     public TuitionClass(String classID, String subject, String level, String tutorName,
             String schedule, double fee, int maxCapacity) {
-        this.classID = classID.trim().toUpperCase();
+        this.classID = classID.trim().toUpperCase(java.util.Locale.ROOT);
         this.subject = subject;
         this.level = level;
         this.tutorName = tutorName;
@@ -27,7 +27,7 @@ public class TuitionClass {
         return enrolledCount < maxCapacity;
     }
 
-    public boolean addStudent() {
+    boolean addStudent() {
         if (hasAvailableSeat()) {
             enrolledCount++;
             return true;
@@ -35,7 +35,7 @@ public class TuitionClass {
         return false;
     }
 
-    public boolean removeStudent() {
+    boolean removeStudent() {
         if (enrolledCount > 0) {
             enrolledCount--;
             return true;
@@ -45,10 +45,6 @@ public class TuitionClass {
 
     public String getClassID() {
         return classID;
-    }
-
-    public void setClassID(String classID) {
-        this.classID = classID;
     }
 
     public String getSubject() {
@@ -93,10 +89,6 @@ public class TuitionClass {
 
     public int getMaxCapacity() {
         return maxCapacity;
-    }
-
-    public void setMaxCapacity(int maxCapacity) {
-        this.maxCapacity = maxCapacity;
     }
 
     public int getEnrolledCount() {

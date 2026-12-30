@@ -9,7 +9,7 @@ public class Student {
     private String address;
 
     public Student(String studentID, String studentName, int age, String phoneNo, String address) {
-        this.studentID = studentID.trim().toUpperCase();
+        this.studentID = studentID.trim().toUpperCase(java.util.Locale.ROOT);
         this.studentName = studentName;
         this.age = age;
         this.phoneNo = phoneNo;
@@ -18,10 +18,6 @@ public class Student {
 
     public String getStudentID() {
         return studentID;
-    }
-
-    public void setStudentID(String studentID) {
-        this.studentID = studentID;
     }
 
     public String getStudentName() {

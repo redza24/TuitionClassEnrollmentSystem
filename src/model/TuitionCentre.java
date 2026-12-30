@@ -10,6 +10,7 @@ public class TuitionCentre {
     private int studentCount;
     private int classCount;
     private int enrollmentCount;
+    private String lastError = "";
 
     public TuitionCentre(String centreName, String centreAddress, int capacity) {
         this.centreName = centreName;
@@ -31,39 +32,62 @@ public class TuitionCentre {
     }
 
     public Student[] getStudentList() {
-        return studentList;
+        return studentList.clone();
     }
 
     public int getStudentCount() {
         return studentCount;
     }
 
-    public void setStudentCount(int studentCount) {
-        this.studentCount = studentCount;
-    }
-
     public TuitionClass[] getClassList() {
-        return classList;
+        return classList.clone();
     }
 
     public int getClassCount() {
         return classCount;
     }
 
-    public void setClassCount(int classCount) {
-        this.classCount = classCount;
-    }
-
     public EnrollmentRecord[] getEnrollmentList() {
-        return enrollmentList;
+        return enrollmentList.clone();
     }
 
     public int getEnrollmentCount() {
         return enrollmentCount;
     }
 
-    public void setEnrollmentCount(int enrollmentCount) {
-        this.enrollmentCount = enrollmentCount;
+    public int getCapacity() {
+        return studentList.length;
+    }
+
+    // Replace the live arrays only after all three data files pass validation.
+    public void replaceData(TuitionCentre loaded) {
+        studentList = loaded.getStudentList();
+        classList = loaded.getClassList();
+        enrollmentList = loaded.getEnrollmentList();
+        studentCount = loaded.studentCount;
+        classCount = loaded.classCount;
+        enrollmentCount = loaded.enrollmentCount;
+        lastError = "";
+    }
+
+    public String getLastError() {
+        return lastError;
+    }
+
+    private boolean fail(String message) {
+        lastError = message;
+        return false;
+    }
+
+    // "|" separates the fields in the text files, so it cannot be typed into a field
+    private boolean isValidText(String... values) {
+        for (String value : values) {
+            if (value == null || value.trim().isEmpty() || value.contains("|")
+                    || value.contains("\n") || value.contains("\r")) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public void displayInfo() {
@@ -73,13 +97,17 @@ public class TuitionCentre {
 
     public boolean registerStudent(Student student) {
         if (studentCount >= studentList.length) {
-            System.out.println("Student array is full.");
-            return false;
+            return fail("Student array is full.");
+        }
+        if (!isValidText(student.getStudentID(), student.getStudentName(), student.getPhoneNo(), student.getAddress())) {
+            return fail("All fields are required and cannot contain '|'.");
+        }
+        if (student.getAge() <= 0) {
+            return fail("Age must be greater than 0.");
         }
         for (int i = 0; i < studentCount; i++) {
             if (studentList[i].getStudentID().equalsIgnoreCase(student.getStudentID())) {
-                System.out.println("Student ID already exists.");
-                return false;
+                return fail("Student ID already exists.");
             }
         }
         studentList[studentCount] = student;
@@ -89,17 +117,21 @@ public class TuitionCentre {
 
     public boolean createClass(TuitionClass tuitionClass) {
         if (classCount >= classList.length) {
-            System.out.println("Class array is full.");
-            return false;
+            return fail("Class array is full.");
+        }
+        if (!isValidText(tuitionClass.getClassID(), tuitionClass.getSubject(), tuitionClass.getLevel(),
+                tuitionClass.getTutorName(), tuitionClass.getSchedule())) {
+            return fail("All fields are required and cannot contain '|'.");
+        }
+        if (!Double.isFinite(tuitionClass.getFee()) || tuitionClass.getFee() < 0) {
+            return fail("Enter a finite, non-negative fee.");
         }
         if (tuitionClass.getMaxCapacity() <= 0) {
-            System.out.println("Capacity must be greater than 0.");
-            return false;
+            return fail("Capacity must be greater than 0.");
         }
         for (int i = 0; i < classCount; i++) {
             if (classList[i].getClassID().equalsIgnoreCase(tuitionClass.getClassID())) {
-                System.out.println("Class ID already exists.");
-                return false;
+                return fail("Class ID already exists.");
             }
         }
         classList[classCount] = tuitionClass;
@@ -107,48 +139,91 @@ public class TuitionCentre {
         return true;
     }
 
-    public boolean enrollStudent(String studentID, String classID) {
-        if (enrollmentCount >= enrollmentList.length) {
-            System.out.println("Enrollment array is full.");
-            return false;
-        }
-        Student foundStudent = null;
+    public Student findStudent(String id) {
         for (int i = 0; i < studentCount; i++) {
-            if (studentList[i].getStudentID().equalsIgnoreCase(studentID)) {
-                foundStudent = studentList[i];
-                break;
+            if (studentList[i].getStudentID().equalsIgnoreCase(id)) {
+                return studentList[i];
             }
         }
-        TuitionClass foundClass = null;
+        return null;
+    }
+
+    public TuitionClass findClass(String id) {
         for (int i = 0; i < classCount; i++) {
-            if (classList[i].getClassID().equalsIgnoreCase(classID)) {
-                foundClass = classList[i];
-                break;
+            if (classList[i].getClassID().equalsIgnoreCase(id)) {
+                return classList[i];
             }
         }
-        if (foundStudent == null || foundClass == null) {
-            System.out.println("Student or class not found.");
-            return false;
-        }
+        return null;
+    }
+
+    private boolean recordExists(String id) {
         for (int i = 0; i < enrollmentCount; i++) {
-            if (enrollmentList[i].getStudent().getStudentID().equalsIgnoreCase(studentID)
-                    && enrollmentList[i].getTuitionClass().getClassID().equalsIgnoreCase(classID)
-                    && enrollmentList[i].getStatus().equalsIgnoreCase("Active")) {
-                System.out.println("Student is already enrolled in this class.");
-                return false;
+            if (enrollmentList[i].getRecordID().equalsIgnoreCase(id)) {
+                return true;
             }
         }
-        if (!foundClass.hasAvailableSeat()) {
-            System.out.println("Class is full.");
+        return false;
+    }
+
+    public boolean enrollStudent(String studentID, String classID) {
+        int number = enrollmentCount + 1;
+        String id;
+        do {
+            id = String.format(java.util.Locale.ROOT, "E%03d", number++);
+        } while (recordExists(id));
+        return addRecord(studentID, classID, "Active", id, java.time.LocalDate.now().toString());
+    }
+
+    public boolean restoreEnrollment(String sid, String cid, String status, String id, String date) {
+        if (!addRecord(sid, cid, status, id, date)) {
             return false;
         }
-        foundClass.addStudent();
-        enrollmentList[enrollmentCount] = new EnrollmentRecord(foundStudent, foundClass);
-        enrollmentCount++;
+        // Loading an existing row is not a new enrollment.
+        enrollmentList[enrollmentCount - 1].markSaved();
+        return true;
+    }
+
+    private boolean addRecord(String sid, String cid, String status, String id, String date) {
+        if (enrollmentCount >= enrollmentList.length) {
+            return fail("Enrollment array is full.");
+        }
+        Student foundStudent = findStudent(sid);
+        TuitionClass foundClass = findClass(cid);
+        if (foundStudent == null || foundClass == null) {
+            return fail("Student or class not found.");
+        }
+        if (!isValidText(id, date) || recordExists(id)) {
+            return fail("Invalid or repeated record ID or missing date.");
+        }
+        EnrollmentRecord record = new EnrollmentRecord(id, date, foundStudent, foundClass);
+        if ("Active".equalsIgnoreCase(status)) {
+            for (int i = 0; i < enrollmentCount; i++) {
+                EnrollmentRecord other = enrollmentList[i];
+                if (other.getStudent() == foundStudent && other.getTuitionClass() == foundClass
+                        && other.getStatus().equals("Active")) {
+                    return fail("Student is already enrolled in this class.");
+                }
+            }
+            if (!foundClass.addStudent()) {
+                return fail("Class is full.");
+            }
+        } else if ("Cancelled".equalsIgnoreCase(status)) {
+            record.cancel();
+        } else {
+            return fail("Unknown enrollment status.");
+        }
+        enrollmentList[enrollmentCount++] = record;
         return true;
     }
 
     public boolean updateStudent(String studentID, String name, int age, String phone, String address) {
+        if (!isValidText(name, phone, address)) {
+            return fail("All fields are required and cannot contain '|'.");
+        }
+        if (age <= 0) {
+            return fail("Age must be greater than 0.");
+        }
         for (int i = 0; i < studentCount; i++) {
             if (studentList[i].getStudentID().equalsIgnoreCase(studentID)) {
                 studentList[i].setStudentName(name);
@@ -158,8 +233,7 @@ public class TuitionCentre {
                 return true;
             }
         }
-        System.out.println("Student not found.");
-        return false;
+        return fail("Student not found.");
     }
 
     public boolean cancelEnrollment(String studentID, String classID) {
@@ -168,13 +242,14 @@ public class TuitionCentre {
             if (rec.getStudent().getStudentID().equalsIgnoreCase(studentID)
                     && rec.getTuitionClass().getClassID().equalsIgnoreCase(classID)
                     && rec.getStatus().equalsIgnoreCase("Active")) {
-                rec.setStatus("Cancelled");
-                rec.getTuitionClass().removeStudent();
+                if (!rec.getTuitionClass().removeStudent()) {
+                    return fail("Seat count is inconsistent.");
+                }
+                rec.cancel();
                 return true;
             }
         }
-        System.out.println("Active enrollment not found.");
-        return false;
+        return fail("Active enrollment not found.");
     }
 
     public void viewAllEnrollments() {

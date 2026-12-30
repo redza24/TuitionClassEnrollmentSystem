@@ -1,11 +1,17 @@
 package model;
 
-public class EnrollmentRecord {
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.time.LocalDate;
+
+public class EnrollmentRecord extends Record {
     private Student student;
     private TuitionClass tuitionClass;
     private String status;
+    private boolean changed = true;
 
-    public EnrollmentRecord(Student student, TuitionClass tuitionClass) {
+    public EnrollmentRecord(String recordID, String recordDate, Student student, TuitionClass tuitionClass) {
+        super(recordID, recordDate);
         this.student = student;
         this.tuitionClass = tuitionClass;
         this.status = "Active";
@@ -15,31 +21,38 @@ public class EnrollmentRecord {
         return student;
     }
 
-    public void setStudent(Student student) {
-        this.student = student;
-    }
-
     public TuitionClass getTuitionClass() {
         return tuitionClass;
-    }
-
-    public void setTuitionClass(TuitionClass tuitionClass) {
-        this.tuitionClass = tuitionClass;
     }
 
     public String getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    void cancel() {
+        status = "Cancelled";
+        changed = true;
     }
 
-    public void saveRecord() {
-        // Placeholder 
+    public boolean hasChanged() {
+        return changed;
     }
 
+    public void markSaved() {
+        changed = false;
+    }
+
+    // The file manager supplies a temporary copy of the history file.
+    @Override
+    public void saveRecord(BufferedWriter out) throws IOException {
+        out.write(LocalDate.now() + "|" + recordID + "|" + student.getStudentID()
+                + "|" + tuitionClass.getClassID() + "|" + status);
+        out.newLine();
+    }
+
+    @Override
     public void displayRecord() {
+        super.displayRecord();
         System.out.println("Student: " + student.getStudentName() + " (" + student.getStudentID() + ")"
                 + " | Class: " + tuitionClass.getSubject() + " (" + tuitionClass.getClassID() + ")"
                 + " | Status: " + status);

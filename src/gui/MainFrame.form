@@ -149,7 +149,7 @@
                     <Property name="text" type="java.lang.String" value="Student ID"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="idField">
+                <Component class="javax.swing.JTextField" name="idField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="idFieldActionPerformed"/>
                   </Events>
@@ -159,7 +159,7 @@
                     <Property name="text" type="java.lang.String" value="Name"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="nameField">
+                <Component class="javax.swing.JTextField" name="nameField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="nameFieldActionPerformed"/>
                   </Events>
@@ -169,7 +169,7 @@
                     <Property name="text" type="java.lang.String" value="Age"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="ageField">
+                <Component class="javax.swing.JTextField" name="ageField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ageFieldActionPerformed"/>
                   </Events>
@@ -179,7 +179,7 @@
                     <Property name="text" type="java.lang.String" value="Phone No."/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="phoneField">
+                <Component class="javax.swing.JTextField" name="phoneField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="phoneFieldActionPerformed"/>
                   </Events>
@@ -189,14 +189,14 @@
                     <Property name="text" type="java.lang.String" value="Address"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="addressField">
+                <Component class="javax.swing.JTextField" name="addressField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addressFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.Button" name="registerBtn">
+                <Component class="javax.swing.JButton" name="registerBtn">
                   <Properties>
-                    <Property name="label" type="java.lang.String" value="Register Student"/>
+                    <Property name="text" type="java.lang.String" value="Register Student"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="registerBtnActionPerformed"/>
@@ -319,7 +319,7 @@
                 <Property name="text" type="java.lang.String" value="Class ID"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="cidField">
+            <Component class="javax.swing.JTextField" name="cidField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cidFieldActionPerformed"/>
               </Events>
@@ -329,7 +329,7 @@
                 <Property name="text" type="java.lang.String" value="Subject"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="subjectField">
+            <Component class="javax.swing.JTextField" name="subjectField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="subjectFieldActionPerformed"/>
               </Events>
@@ -339,7 +339,7 @@
                 <Property name="text" type="java.lang.String" value="Level"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="levelField">
+            <Component class="javax.swing.JTextField" name="levelField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="levelFieldActionPerformed"/>
               </Events>
@@ -349,7 +349,7 @@
                 <Property name="text" type="java.lang.String" value="Tutor"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="tutorField">
+            <Component class="javax.swing.JTextField" name="tutorField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tutorFieldActionPerformed"/>
               </Events>
@@ -359,7 +359,7 @@
                 <Property name="text" type="java.lang.String" value="Schedule"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="scheduleField">
+            <Component class="javax.swing.JTextField" name="scheduleField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="scheduleFieldActionPerformed"/>
               </Events>
@@ -369,7 +369,7 @@
                 <Property name="text" type="java.lang.String" value="Fee"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="feeField">
+            <Component class="javax.swing.JTextField" name="feeField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="feeFieldActionPerformed"/>
               </Events>
@@ -379,14 +379,14 @@
                 <Property name="text" type="java.lang.String" value="Capacity"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="capField">
+            <Component class="javax.swing.JTextField" name="capField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="capFieldActionPerformed"/>
               </Events>
             </Component>
-            <Component class="java.awt.Button" name="createClassBtn">
+            <Component class="javax.swing.JButton" name="createClassBtn">
               <Properties>
-                <Property name="label" type="java.lang.String" value="Create Class"/>
+                <Property name="text" type="java.lang.String" value="Create Class"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="createClassBtnActionPerformed"/>
@@ -448,7 +448,7 @@
                 <Property name="text" type="java.lang.String" value="Student ID"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="enrollSidField">
+            <Component class="javax.swing.JTextField" name="enrollSidField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="enrollSidFieldActionPerformed"/>
               </Events>
@@ -458,11 +458,11 @@
                 <Property name="text" type="java.lang.String" value="Class ID"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="enrollCidField">
+            <Component class="javax.swing.JTextField" name="enrollCidField">
             </Component>
-            <Component class="java.awt.Button" name="enrollBtn">
+            <Component class="javax.swing.JButton" name="enrollBtn">
               <Properties>
-                <Property name="label" type="java.lang.String" value="Enroll Student"/>
+                <Property name="text" type="java.lang.String" value="Enroll Student"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="enrollBtnActionPerformed"/>
@@ -588,7 +588,7 @@
                     <Property name="text" type="java.lang.String" value="Name"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="updateSidField">
+                <Component class="javax.swing.JTextField" name="updateSidField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateSidFieldActionPerformed"/>
                   </Events>
@@ -608,30 +608,30 @@
                     <Property name="text" type="java.lang.String" value="Address"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.Button" name="updateBtn">
+                <Component class="javax.swing.JButton" name="updateBtn">
                   <Properties>
-                    <Property name="label" type="java.lang.String" value="Update Student"/>
+                    <Property name="text" type="java.lang.String" value="Update Student"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateBtnActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.TextField" name="updateAddressField">
+                <Component class="javax.swing.JTextField" name="updateAddressField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateAddressFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.TextField" name="updatePhoneField">
+                <Component class="javax.swing.JTextField" name="updatePhoneField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updatePhoneFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.TextField" name="updateAgeField">
+                <Component class="javax.swing.JTextField" name="updateAgeField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateAgeFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.TextField" name="updateNameField">
+                <Component class="javax.swing.JTextField" name="updateNameField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateNameFieldActionPerformed"/>
                   </Events>
@@ -702,7 +702,7 @@
                 <Property name="text" type="java.lang.String" value="Student ID"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="cancelSidField">
+            <Component class="javax.swing.JTextField" name="cancelSidField">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cancelSidFieldActionPerformed"/>
               </Events>
@@ -712,11 +712,11 @@
                 <Property name="text" type="java.lang.String" value="Class ID"/>
               </Properties>
             </Component>
-            <Component class="java.awt.TextField" name="cancelCidField">
+            <Component class="javax.swing.JTextField" name="cancelCidField">
             </Component>
-            <Component class="java.awt.Button" name="cancelBtn">
+            <Component class="javax.swing.JButton" name="cancelBtn">
               <Properties>
-                <Property name="label" type="java.lang.String" value="Enroll Student"/>
+                <Property name="text" type="java.lang.String" value="Cancel Enrollment"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cancelBtnActionPerformed"/>
@@ -859,14 +859,14 @@
                     <Property name="text" type="java.lang.String" value="Student ID or Name"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="studentKeywordField">
+                <Component class="javax.swing.JTextField" name="studentKeywordField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="studentKeywordFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.Button" name="searchStudentBtn">
+                <Component class="javax.swing.JButton" name="searchStudentBtn">
                   <Properties>
-                    <Property name="label" type="java.lang.String" value="Search"/>
+                    <Property name="text" type="java.lang.String" value="Search"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchStudentBtnActionPerformed"/>
@@ -909,17 +909,17 @@
               <SubComponents>
                 <Component class="javax.swing.JLabel" name="classKeyword">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="Class ID or Name"/>
+                    <Property name="text" type="java.lang.String" value="Class ID or Subject"/>
                   </Properties>
                 </Component>
-                <Component class="java.awt.TextField" name="classKeywordField">
+                <Component class="javax.swing.JTextField" name="classKeywordField">
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="classKeywordFieldActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="java.awt.Button" name="searchClassBtn">
+                <Component class="javax.swing.JButton" name="searchClassBtn">
                   <Properties>
-                    <Property name="label" type="java.lang.String" value="Search"/>
+                    <Property name="text" type="java.lang.String" value="Search"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchClassBtnActionPerformed"/>
@@ -1005,9 +1005,9 @@
             </DimensionLayout>
           </Layout>
           <SubComponents>
-            <Component class="java.awt.Button" name="viewEnrollmentsBtn">
+            <Component class="javax.swing.JButton" name="viewEnrollmentsBtn">
               <Properties>
-                <Property name="label" type="java.lang.String" value="View All Enrollments"/>
+                <Property name="text" type="java.lang.String" value="View All Enrollments"/>
               </Properties>
               <AccessibilityProperties>
                 <Property name="AccessibleContext.accessibleName" type="java.lang.String" value=""/>

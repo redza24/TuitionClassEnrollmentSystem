@@ -10,6 +10,12 @@ public class Staff extends User {
         this.role = role;
     }
 
+    // Staff usernames are not case sensitive; the password is
+    @Override
+    public boolean login(String username, String password) {
+        return this.username.equalsIgnoreCase(username) && this.password.equals(password);
+    }
+
     public String getStaffID() {
         return staffID;
     }

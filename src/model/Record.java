@@ -17,7 +17,7 @@ public abstract class Record {
         return recordDate;
     }
 
-    public abstract void saveRecord();
+    public abstract void saveRecord(java.io.BufferedWriter out) throws java.io.IOException;
 
     public void displayRecord() {
         System.out.println("Record ID: " + recordID + " | Date: " + recordDate);

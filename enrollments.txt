@@ -9,7 +9,11 @@ S008|C003|Active
 S009|C003|Active
 S010|C004|Active
 S011|C004|Active
-S012|C004|Active
+S012|C004|Cancelled
 S013|C005|Active
 S014|C005|Active
 S015|C005|Active
+S016|C001|Cancelled
+S017|C005|Active
+S018|C001|Cancelled
+S007|C006|Active

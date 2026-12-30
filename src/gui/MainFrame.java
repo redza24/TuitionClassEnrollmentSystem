@@ -19,6 +19,17 @@ public class MainFrame extends javax.swing.JFrame {
 
     private TuitionCentre centre;
     private FileManage fileManage;
+    private String loadedStudentID = "";
+
+    private boolean saveChanges() {
+        if (!fileManage.saveAll(centre)) {
+            JOptionPane.showMessageDialog(this, fileManage.getLastError(), "Save Failure", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        searchOutputArea.setText("");
+        viewEnrollmentsBtnActionPerformed(null);
+        return true;
+    }
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
 
@@ -27,6 +38,18 @@ public class MainFrame extends javax.swing.JFrame {
      */
     public MainFrame() {
         initComponents();
+        alignForm(registerBtn, idField, nameField, ageField, phoneField, addressField);
+        alignForm(createClassBtn, cidField, subjectField, levelField, tutorField, scheduleField, feeField, capField);
+        setTitle("UMPSA Tuition Centre - Enrollment");
+        enrollCidField.addActionListener(e -> enrollBtn.doClick());
+        cancelCidField.addActionListener(e -> cancelBtn.doClick());
+        jTabbedPane1.addChangeListener(e -> {
+            if (centre != null && jTabbedPane1.getSelectedComponent() == viewAllEnrollments) {
+                viewEnrollmentsBtnActionPerformed(null);
+            }
+        });
+        setMinimumSize(new java.awt.Dimension(925, 490));
+        pack();
         setLocationRelativeTo(null);
         updateSearchPanels();
     }
@@ -35,6 +58,46 @@ public class MainFrame extends javax.swing.JFrame {
         this();
         this.centre = centre;
         this.fileManage = fileManage;
+    }
+
+    // Lines up each label with its box. The labels are read from the form in the order they appear.
+    private void alignForm(javax.swing.JButton button, javax.swing.JTextField... fields) {
+        javax.swing.JPanel panel = (javax.swing.JPanel) button.getParent();
+        java.util.List<java.awt.Component> labels = new java.util.ArrayList<>();
+        for (java.awt.Component c : panel.getComponents()) {
+            if (c instanceof javax.swing.JLabel) {
+                labels.add(c);
+            }
+        }
+        labels.sort(java.util.Comparator.comparingInt(c -> rowOf((javax.swing.JLabel) c)));
+        panel.removeAll();
+        panel.setLayout(new java.awt.GridBagLayout());
+        java.awt.GridBagConstraints g = new java.awt.GridBagConstraints();
+        g.insets = new java.awt.Insets(6, 8, 6, 8);
+        g.anchor = java.awt.GridBagConstraints.WEST;
+        for (int i = 0; i < fields.length; i++) {
+            g.gridy = i;
+            g.gridx = 0;
+            panel.add(labels.get(i), g);
+            g.gridx = 1;
+            fields[i].setColumns(18);
+            panel.add(fields[i], g);
+        }
+        g.gridy = fields.length;
+        g.gridx = 1;
+        panel.add(button, g);
+        // push the form to the top left corner
+        g.gridx = 2;
+        g.gridy = fields.length + 1;
+        g.weightx = 1;
+        g.weighty = 1;
+        panel.add(new javax.swing.JPanel(), g);
+    }
+
+    private int rowOf(javax.swing.JLabel label) {
+        String[] order = {"Student ID", "Class ID", "Name", "Subject", "Age", "Level",
+            "Phone No.", "Tutor", "Address", "Schedule", "Fee", "Capacity"};
+        return java.util.Arrays.asList(order).indexOf(label.getText().trim());
     }
 
     private void updateSearchPanels() {
@@ -58,75 +121,75 @@ public class MainFrame extends javax.swing.JFrame {
         registerStudent = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         id = new javax.swing.JLabel();
-        idField = new java.awt.TextField();
+        idField = new javax.swing.JTextField();
         name = new javax.swing.JLabel();
-        nameField = new java.awt.TextField();
+        nameField = new javax.swing.JTextField();
         age = new javax.swing.JLabel();
-        ageField = new java.awt.TextField();
+        ageField = new javax.swing.JTextField();
         phone = new javax.swing.JLabel();
-        phoneField = new java.awt.TextField();
+        phoneField = new javax.swing.JTextField();
         address = new javax.swing.JLabel();
-        addressField = new java.awt.TextField();
-        registerBtn = new java.awt.Button();
+        addressField = new javax.swing.JTextField();
+        registerBtn = new javax.swing.JButton();
         createClass = new javax.swing.JPanel();
         cid = new javax.swing.JLabel();
-        cidField = new java.awt.TextField();
+        cidField = new javax.swing.JTextField();
         subject = new javax.swing.JLabel();
-        subjectField = new java.awt.TextField();
+        subjectField = new javax.swing.JTextField();
         level = new javax.swing.JLabel();
-        levelField = new java.awt.TextField();
+        levelField = new javax.swing.JTextField();
         tutor = new javax.swing.JLabel();
-        tutorField = new java.awt.TextField();
+        tutorField = new javax.swing.JTextField();
         schedule = new javax.swing.JLabel();
-        scheduleField = new java.awt.TextField();
+        scheduleField = new javax.swing.JTextField();
         fee = new javax.swing.JLabel();
-        feeField = new java.awt.TextField();
+        feeField = new javax.swing.JTextField();
         cap = new javax.swing.JLabel();
-        capField = new java.awt.TextField();
-        createClassBtn = new java.awt.Button();
+        capField = new javax.swing.JTextField();
+        createClassBtn = new javax.swing.JButton();
         enrollStudent = new javax.swing.JPanel();
         enrollSid = new javax.swing.JLabel();
-        enrollSidField = new java.awt.TextField();
+        enrollSidField = new javax.swing.JTextField();
         enrollCid = new javax.swing.JLabel();
-        enrollCidField = new java.awt.TextField();
-        enrollBtn = new java.awt.Button();
+        enrollCidField = new javax.swing.JTextField();
+        enrollBtn = new javax.swing.JButton();
         updateStudent = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         updateSid = new javax.swing.JLabel();
         updateName = new javax.swing.JLabel();
-        updateSidField = new java.awt.TextField();
+        updateSidField = new javax.swing.JTextField();
         updateAge = new javax.swing.JLabel();
         updatePhone = new javax.swing.JLabel();
         updateAddress = new javax.swing.JLabel();
-        updateBtn = new java.awt.Button();
-        updateAddressField = new java.awt.TextField();
-        updatePhoneField = new java.awt.TextField();
-        updateAgeField = new java.awt.TextField();
-        updateNameField = new java.awt.TextField();
+        updateBtn = new javax.swing.JButton();
+        updateAddressField = new javax.swing.JTextField();
+        updatePhoneField = new javax.swing.JTextField();
+        updateAgeField = new javax.swing.JTextField();
+        updateNameField = new javax.swing.JTextField();
         loadStudentBtn = new javax.swing.JButton();
         cancelEnrollments = new javax.swing.JPanel();
         cancelSid = new javax.swing.JLabel();
-        cancelSidField = new java.awt.TextField();
+        cancelSidField = new javax.swing.JTextField();
         cancelCid = new javax.swing.JLabel();
-        cancelCidField = new java.awt.TextField();
-        cancelBtn = new java.awt.Button();
+        cancelCidField = new javax.swing.JTextField();
+        cancelBtn = new javax.swing.JButton();
         search = new javax.swing.JPanel();
         searchTypePanel = new javax.swing.JPanel();
         searchTypeBox = new javax.swing.JComboBox<>();
         searchType = new javax.swing.JLabel();
         studentPanel = new javax.swing.JPanel();
         studentKeyword = new javax.swing.JLabel();
-        studentKeywordField = new java.awt.TextField();
-        searchStudentBtn = new java.awt.Button();
+        studentKeywordField = new javax.swing.JTextField();
+        searchStudentBtn = new javax.swing.JButton();
         classPanel = new javax.swing.JPanel();
         classKeyword = new javax.swing.JLabel();
-        classKeywordField = new java.awt.TextField();
-        searchClassBtn = new java.awt.Button();
+        classKeywordField = new javax.swing.JTextField();
+        searchClassBtn = new javax.swing.JButton();
         searchOutputPanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         searchOutputArea = new javax.swing.JTextArea();
         viewAllEnrollments = new javax.swing.JPanel();
-        viewEnrollmentsBtn = new java.awt.Button();
+        viewEnrollmentsBtn = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         enrollmentsArea = new javax.swing.JTextArea();
 
@@ -153,7 +216,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         addressField.addActionListener(this::addressFieldActionPerformed);
 
-        registerBtn.setLabel("Register Student");
+        registerBtn.setText("Register Student");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -257,7 +320,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         capField.addActionListener(this::capFieldActionPerformed);
 
-        createClassBtn.setLabel("Create Class");
+        createClassBtn.setText("Create Class");
         createClassBtn.addActionListener(this::createClassBtnActionPerformed);
 
         javax.swing.GroupLayout createClassLayout = new javax.swing.GroupLayout(createClass);
@@ -345,7 +408,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         enrollCid.setText("Class ID");
 
-        enrollBtn.setLabel("Enroll Student");
+        enrollBtn.setText("Enroll Student");
         enrollBtn.addActionListener(this::enrollBtnActionPerformed);
 
         javax.swing.GroupLayout enrollStudentLayout = new javax.swing.GroupLayout(enrollStudent);
@@ -394,7 +457,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         updateAddress.setText("Address");
 
-        updateBtn.setLabel("Update Student");
+        updateBtn.setText("Update Student");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
 
         updateAddressField.addActionListener(this::updateAddressFieldActionPerformed);
@@ -493,7 +556,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         cancelCid.setText("Class ID");
 
-        cancelBtn.setLabel("Enroll Student");
+        cancelBtn.setText("Cancel Enrollment");
         cancelBtn.addActionListener(this::cancelBtnActionPerformed);
 
         javax.swing.GroupLayout cancelEnrollmentsLayout = new javax.swing.GroupLayout(cancelEnrollments);
@@ -560,7 +623,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         studentKeywordField.addActionListener(this::studentKeywordFieldActionPerformed);
 
-        searchStudentBtn.setLabel("Search");
+        searchStudentBtn.setText("Search");
         searchStudentBtn.addActionListener(this::searchStudentBtnActionPerformed);
 
         javax.swing.GroupLayout studentPanelLayout = new javax.swing.GroupLayout(studentPanel);
@@ -586,11 +649,11 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(searchStudentBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        classKeyword.setText("Class ID or Name");
+        classKeyword.setText("Class ID or Subject");
 
         classKeywordField.addActionListener(this::classKeywordFieldActionPerformed);
 
-        searchClassBtn.setLabel("Search");
+        searchClassBtn.setText("Search");
         searchClassBtn.addActionListener(this::searchClassBtnActionPerformed);
 
         javax.swing.GroupLayout classPanelLayout = new javax.swing.GroupLayout(classPanel);
@@ -673,7 +736,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Search Student or Class", search);
 
-        viewEnrollmentsBtn.setLabel("View All Enrollments");
+        viewEnrollmentsBtn.setText("View All Enrollments");
         viewEnrollmentsBtn.addActionListener(this::viewEnrollmentsBtnActionPerformed);
 
         enrollmentsArea.setEditable(false);
@@ -738,33 +801,35 @@ public class MainFrame extends javax.swing.JFrame {
         }
 
         if (centre.enrollStudent(sid, cid)) {
-            fileManage.saveAll(centre);
+            if (!saveChanges()) {
+                return;
+            }
             JOptionPane.showMessageDialog(this, "Enrollment confirmed and saved!");
             enrollSidField.setText("");
             enrollCidField.setText("");
         } else {
-            JOptionPane.showMessageDialog(this, "Enrollment failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, centre.getLastError(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_enrollBtnActionPerformed
 
     private void enrollSidFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enrollSidFieldActionPerformed
-        // TODO add your handling code here:
+        enrollCidField.requestFocusInWindow();
     }//GEN-LAST:event_enrollSidFieldActionPerformed
 
     private void idFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_idFieldActionPerformed
 
     private void nameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_nameFieldActionPerformed
 
     private void ageFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ageFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_ageFieldActionPerformed
 
     private void phoneFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_phoneFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_phoneFieldActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
@@ -783,7 +848,9 @@ public class MainFrame extends javax.swing.JFrame {
 
         Student student = new Student(id, name, age, phone, address);
         if (centre.registerStudent(student)) {
-            fileManage.saveAll(centre);
+            if (!saveChanges()) {
+                return;
+            }
             JOptionPane.showMessageDialog(this, "Student registered.");
             idField.setText("");
             nameField.setText("");
@@ -791,32 +858,32 @@ public class MainFrame extends javax.swing.JFrame {
             phoneField.setText("");
             addressField.setText("");
         } else {
-            JOptionPane.showMessageDialog(this, "Register failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, centre.getLastError(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_registerBtnActionPerformed
 
     private void addressFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addressFieldActionPerformed
-        // TODO add your handling code here:
+        registerBtn.doClick();
     }//GEN-LAST:event_addressFieldActionPerformed
 
     private void cidFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cidFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_cidFieldActionPerformed
 
     private void subjectFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_subjectFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_subjectFieldActionPerformed
 
     private void levelFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_levelFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_levelFieldActionPerformed
 
     private void tutorFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tutorFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_tutorFieldActionPerformed
 
     private void scheduleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_scheduleFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_scheduleFieldActionPerformed
 
     private void createClassBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createClassBtnActionPerformed
@@ -838,7 +905,9 @@ public class MainFrame extends javax.swing.JFrame {
 
         TuitionClass newClass = new TuitionClass(cid, subject, level, tutor, schedule, fee, cap);
         if (centre.createClass(newClass)) {
-            fileManage.saveAll(centre);
+            if (!saveChanges()) {
+                return;
+            }
             JOptionPane.showMessageDialog(this, "Class created.");
             cidField.setText("");
             subjectField.setText("");
@@ -848,36 +917,36 @@ public class MainFrame extends javax.swing.JFrame {
             feeField.setText("");
             capField.setText("");
         } else {
-            JOptionPane.showMessageDialog(this, "Create class failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, centre.getLastError(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_createClassBtnActionPerformed
 
     private void capFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_capFieldActionPerformed
-        // TODO add your handling code here:
+        createClassBtn.doClick();
     }//GEN-LAST:event_capFieldActionPerformed
 
     private void feeFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_feeFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_feeFieldActionPerformed
 
     private void updateSidFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateSidFieldActionPerformed
-        // TODO add your handling code here:
+        loadStudentBtn.doClick();
     }//GEN-LAST:event_updateSidFieldActionPerformed
 
     private void updateNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateNameFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_updateNameFieldActionPerformed
 
     private void updateAgeFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateAgeFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_updateAgeFieldActionPerformed
 
     private void updatePhoneFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updatePhoneFieldActionPerformed
-        // TODO add your handling code here:
+        ((java.awt.Component) evt.getSource()).transferFocus();
     }//GEN-LAST:event_updatePhoneFieldActionPerformed
 
     private void updateAddressFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateAddressFieldActionPerformed
-        // TODO add your handling code here:
+        updateBtn.doClick();
     }//GEN-LAST:event_updateAddressFieldActionPerformed
 
     private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
@@ -903,36 +972,31 @@ public class MainFrame extends javax.swing.JFrame {
             return;
         }
 
-        // Check E1: student not found before calling update
-        boolean exists = false;
-        Student[] students = centre.getStudentList();
-        for (int i = 0; i < centre.getStudentCount(); i++) {
-            if (students[i].getStudentID().equalsIgnoreCase(sid)) {
-                exists = true;
-                break;
-            }
-        }
-        if (!exists) {
-            JOptionPane.showMessageDialog(this, "Student not found.", "Error", JOptionPane.ERROR_MESSAGE);
+        if (!sid.equalsIgnoreCase(loadedStudentID)) {
+            JOptionPane.showMessageDialog(this, "Click Find for this Student ID before updating.",
+                    "Check student", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         // valid data -> updateStudent()
         if (centre.updateStudent(sid, name, age, phone, address)) {
-            fileManage.saveAll(centre);
+            if (!saveChanges()) {
+                return;
+            }
             JOptionPane.showMessageDialog(this, "Student updated.");
+            loadedStudentID = "";
             updateSidField.setText("");
             updateNameField.setText("");
             updateAgeField.setText("");
             updatePhoneField.setText("");
             updateAddressField.setText("");
         } else {
-            JOptionPane.showMessageDialog(this, "Update failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, centre.getLastError(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_updateBtnActionPerformed
 
     private void cancelSidFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelSidFieldActionPerformed
-        // TODO add your handling code here:
+        cancelCidField.requestFocusInWindow();
     }//GEN-LAST:event_cancelSidFieldActionPerformed
 
     private void cancelBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelBtnActionPerformed
@@ -944,22 +1008,26 @@ public class MainFrame extends javax.swing.JFrame {
             return;
         }
 
-        int confirm = JOptionPane.showConfirmDialog(this, "Cancel this enrollment?", "Confirm", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Any unpaid fees must be settled first. Cancel this enrollment?", "Confirm", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
 
         if (centre.cancelEnrollment(sid, cid)) {
-            fileManage.saveAll(centre);
+            if (!saveChanges()) {
+                return;
+            }
             JOptionPane.showMessageDialog(this, "Enrollment cancelled.");
             cancelSidField.setText("");
             cancelCidField.setText("");
         } else {
-            JOptionPane.showMessageDialog(this, "Cancel failed.", "Error", JOptionPane.ERROR_MESSAGE);
-}    }//GEN-LAST:event_cancelBtnActionPerformed
+            JOptionPane.showMessageDialog(this, centre.getLastError(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_cancelBtnActionPerformed
 
     private void searchTypeBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTypeBoxActionPerformed
         updateSearchPanels();
+        searchOutputArea.setText("");
     }//GEN-LAST:event_searchTypeBoxActionPerformed
 
     private void studentKeywordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studentKeywordFieldActionPerformed
@@ -1049,6 +1117,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .append(r.getStatus()).append("\n");
         }
         enrollmentsArea.setText(sb.toString());
+        enrollmentsArea.setCaretPosition(0);
 
     }//GEN-LAST:event_viewEnrollmentsBtnActionPerformed
 
@@ -1059,14 +1128,8 @@ public class MainFrame extends javax.swing.JFrame {
             return;
         }
 
-        Student found = null;
-        Student[] students = centre.getStudentList();
-        for (int i = 0; i < centre.getStudentCount(); i++) {
-            if (students[i].getStudentID().equalsIgnoreCase(sid)) {
-                found = students[i];
-                break;
-            }
-        }
+        loadedStudentID = "";
+        Student found = centre.findStudent(sid);
 
         // E1: student not found
         if (found == null) {
@@ -1078,7 +1141,7 @@ public class MainFrame extends javax.swing.JFrame {
             return;
         }
 
-        // displayStudentInformation()
+        loadedStudentID = found.getStudentID();
         updateNameField.setText(found.getStudentName());
         updateAgeField.setText(String.valueOf(found.getAge()));
         updatePhoneField.setText(found.getPhoneNo());
@@ -1107,84 +1170,84 @@ public class MainFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainFrame().setVisible(true));
+        LoginFrame.main(args); // the main window only opens after login
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel address;
-    private java.awt.TextField addressField;
+    private javax.swing.JTextField addressField;
     private javax.swing.JLabel age;
-    private java.awt.TextField ageField;
-    private java.awt.Button cancelBtn;
+    private javax.swing.JTextField ageField;
+    private javax.swing.JButton cancelBtn;
     private javax.swing.JLabel cancelCid;
-    private java.awt.TextField cancelCidField;
+    private javax.swing.JTextField cancelCidField;
     private javax.swing.JPanel cancelEnrollments;
     private javax.swing.JLabel cancelSid;
-    private java.awt.TextField cancelSidField;
+    private javax.swing.JTextField cancelSidField;
     private javax.swing.JLabel cap;
-    private java.awt.TextField capField;
+    private javax.swing.JTextField capField;
     private javax.swing.JLabel cid;
-    private java.awt.TextField cidField;
+    private javax.swing.JTextField cidField;
     private javax.swing.JLabel classKeyword;
-    private java.awt.TextField classKeywordField;
+    private javax.swing.JTextField classKeywordField;
     private javax.swing.JPanel classPanel;
     private javax.swing.JPanel createClass;
-    private java.awt.Button createClassBtn;
-    private java.awt.Button enrollBtn;
+    private javax.swing.JButton createClassBtn;
+    private javax.swing.JButton enrollBtn;
     private javax.swing.JLabel enrollCid;
-    private java.awt.TextField enrollCidField;
+    private javax.swing.JTextField enrollCidField;
     private javax.swing.JLabel enrollSid;
-    private java.awt.TextField enrollSidField;
+    private javax.swing.JTextField enrollSidField;
     private javax.swing.JPanel enrollStudent;
     private javax.swing.JTextArea enrollmentsArea;
     private javax.swing.JLabel fee;
-    private java.awt.TextField feeField;
+    private javax.swing.JTextField feeField;
     private javax.swing.JLabel id;
-    private java.awt.TextField idField;
+    private javax.swing.JTextField idField;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel level;
-    private java.awt.TextField levelField;
+    private javax.swing.JTextField levelField;
     private javax.swing.JButton loadStudentBtn;
     private javax.swing.JLabel name;
-    private java.awt.TextField nameField;
+    private javax.swing.JTextField nameField;
     private javax.swing.JLabel phone;
-    private java.awt.TextField phoneField;
-    private java.awt.Button registerBtn;
+    private javax.swing.JTextField phoneField;
+    private javax.swing.JButton registerBtn;
     private javax.swing.JPanel registerStudent;
     private javax.swing.JLabel schedule;
-    private java.awt.TextField scheduleField;
+    private javax.swing.JTextField scheduleField;
     private javax.swing.JPanel search;
-    private java.awt.Button searchClassBtn;
+    private javax.swing.JButton searchClassBtn;
     private javax.swing.JTextArea searchOutputArea;
     private javax.swing.JPanel searchOutputPanel;
-    private java.awt.Button searchStudentBtn;
+    private javax.swing.JButton searchStudentBtn;
     private javax.swing.JLabel searchType;
     private javax.swing.JComboBox<String> searchTypeBox;
     private javax.swing.JPanel searchTypePanel;
     private javax.swing.JLabel studentKeyword;
-    private java.awt.TextField studentKeywordField;
+    private javax.swing.JTextField studentKeywordField;
     private javax.swing.JPanel studentPanel;
     private javax.swing.JLabel subject;
-    private java.awt.TextField subjectField;
+    private javax.swing.JTextField subjectField;
     private javax.swing.JLabel tutor;
-    private java.awt.TextField tutorField;
+    private javax.swing.JTextField tutorField;
     private javax.swing.JLabel updateAddress;
-    private java.awt.TextField updateAddressField;
+    private javax.swing.JTextField updateAddressField;
     private javax.swing.JLabel updateAge;
-    private java.awt.TextField updateAgeField;
-    private java.awt.Button updateBtn;
+    private javax.swing.JTextField updateAgeField;
+    private javax.swing.JButton updateBtn;
     private javax.swing.JLabel updateName;
-    private java.awt.TextField updateNameField;
+    private javax.swing.JTextField updateNameField;
     private javax.swing.JLabel updatePhone;
-    private java.awt.TextField updatePhoneField;
+    private javax.swing.JTextField updatePhoneField;
     private javax.swing.JLabel updateSid;
-    private java.awt.TextField updateSidField;
+    private javax.swing.JTextField updateSidField;
     private javax.swing.JPanel updateStudent;
     private javax.swing.JPanel viewAllEnrollments;
-    private java.awt.Button viewEnrollmentsBtn;
+    private javax.swing.JButton viewEnrollmentsBtn;
     // End of variables declaration//GEN-END:variables
 }
